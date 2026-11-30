@@ -1,0 +1,5 @@
+# Equal priorities keep their input order
+
+2 | Keep  internal   spaces
+2|Second item
+5 | Low priority

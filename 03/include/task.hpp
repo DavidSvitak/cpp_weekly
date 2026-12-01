@@ -9,6 +9,8 @@
 
 namespace task_rank {
 
+std::string_view trim(std::string_view s);
+
 struct Task {
     int priority;
     std::string description;

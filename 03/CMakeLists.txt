@@ -1,5 +1,5 @@
 add_library(task_lib STATIC
-    src/tasks.cpp
+    src/task.cpp
 )
 
 target_include_directories(task_lib PUBLIC include)

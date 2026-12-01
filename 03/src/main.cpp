@@ -1,7 +1,7 @@
 #include <fstream>
 #include <iostream>
 
-#include "task.hpp"
+#include "tasks.hpp"
 
 int main(int argc, char* argv[]) {
     if (argc != 2) {

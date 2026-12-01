@@ -70,12 +70,9 @@ LoadResult load_tasks(std::istream& input) {
 }
 
 void rank_tasks(std::vector<Task>& tasks) {
-    std::sort(tasks.begin(), tasks.end(), [](const Task& a, const Task& b) {
-        if (a.priority != b.priority) {
-            return a.priority < b.priority;
-        }
-        return a.description < b.description;
-    });
+    std::stable_sort(tasks.begin(), tasks.end(), [](const Task& a, const Task& b) {
+                    return a.priority < b.priority;
+            });
 }
 
 }

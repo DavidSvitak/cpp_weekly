@@ -1,0 +1,8 @@
+# Equal priorities in reverse alphabetical order, with blank lines
+3 | Zebra
+   
+	
+3 | Mango
+1 | Top
+  # indented comment
+3 | Apple

@@ -21,7 +21,7 @@ int main(int argc, char* argv[]) {
         return 1;
     }
     double *sites = new double[validated_args[0]]; // allocate memory for sites
-    sites[validated_args[1] - 1] = 1.0; // set the starting site to 1.0
+    sites[validated_args[1]] = 1.0; // set the starting site to 1.0
     std::span<const double> initial(sites, validated_args[0]);
 
     std::vector<double> result = evolve(initial, validated_args[2]); // evolve the distribution

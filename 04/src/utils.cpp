@@ -9,6 +9,9 @@ namespace walk {
 int* validate_argument(char* argv[]) { // args are in the form of: <sites> <start> <steps>
     static int validated_args[3];
     for (std::size_t i = 1; i < 4; ++i) {
+if (argv[i] == nullptr || argv[i][0] == '\0') { // check for empty string
+            return nullptr;
+        }
         for (std::size_t j = 0; argv[i][j] != '\0'; j++) {
             const unsigned char u = static_cast<unsigned char>(argv[i][j]);
             if (u < 48 || u > 57) {    // '0'..'9'
@@ -16,10 +19,15 @@ int* validate_argument(char* argv[]) { // args are in the form of: <sites> <star
             }
         }
     }
-
-    validated_args[0] = std::atoi(argv[1]);
-    validated_args[1] = std::atoi(argv[2]);
-    validated_args[2] = std::atoi(argv[3]);
+try{
+    validated_args[0] = std::stoi(argv[1]);
+    validated_args[1] = std::stoi(argv[2]);
+    validated_args[2] = std::stoi(argv[3]);
+} catch (const std::out_of_range&) {
+        return nullptr;
+    } catch (const std::invalid_argument&) {
+        return nullptr;
+    }
 
     if (validated_args[0] < 2 || validated_args[0] > 101) { // sites in bounds [2,102]
         return nullptr;

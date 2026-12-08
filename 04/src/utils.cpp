@@ -21,11 +21,11 @@ int* validate_argument(char* argv[]) { // args are in the form of: <sites> <star
     validated_args[1] = std::atoi(argv[2]);
     validated_args[2] = std::atoi(argv[3]);
 
-    if (validated_args[0] < 2 || validated_args[0] > 102) { // sites in bounds [2,102]
+    if (validated_args[0] < 2 || validated_args[0] > 101) { // sites in bounds [2,102]
         return nullptr;
     }
 
-    if (validated_args[1] < 1 || validated_args[1] > validated_args[0] - 1) { // start in bounds [1,sites-1]
+    if (validated_args[1] < 0 || validated_args[1] >= validated_args[0]) { // start in bounds [0,sites-1]
         return nullptr;
     }
 

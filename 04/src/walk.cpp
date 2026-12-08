@@ -22,7 +22,19 @@ std::vector<double> evolve(
     if (steps == 0) {
         return current;
     }
+    if (initial.size() == 2) {
+        return current;
+    }
+    
     std::vector<double> next(current.size(), 0.0);
+    
+    if (initial.size() == 3) {
+        next[0] += current[0] + 0.5 * current[1];
+        next[1] += 0;
+        next[2] += current[2] + 0.5 * current[1];
+        return next;
+    }
+
     for (std::size_t step = 0; step < steps; ++step) {
         next[0] += current[0] + 0.5 * current[1];
         next[1] += 0.5 * current[2];

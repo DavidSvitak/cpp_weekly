@@ -15,6 +15,7 @@ on every push and pull request.
 | [`01/`](01/README.md) | `csv_summary` | Reads expenses from a CSV file and summarizes them by category. |  
 | [`02/`](02/README.md) | `config_check` | Validates and normalizes simple `KEY=VALUE` configuration files. |  
 | [`03/`](03/README.md) | `task_rank` | Ranks prioritized tasks while preserving the order of equal-priority entries. |  
+| [`04/`](04/README.md) | `walk_distribution` | Evolves an absorbing random walk's probability distribution using numerical buffers. |  
 
 Each folder has its own `README.md` with the assignment.
 

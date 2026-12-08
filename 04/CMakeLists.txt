@@ -3,7 +3,7 @@ target_include_directories(walk_lib PUBLIC include)
 target_compile_features(walk_lib PUBLIC cxx_std_20)
 target_link_libraries(walk_lib PRIVATE cpp_weekly_warnings)
 
-add_executable(walk_distribution src/main.cpp src/utils.cpp)
+add_executable(walk_distribution src/main.cpp)
 target_link_libraries(walk_distribution PRIVATE
     walk_lib cpp_weekly_warnings)
 

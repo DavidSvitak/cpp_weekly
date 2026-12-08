@@ -181,12 +181,7 @@ Add the supplied root CMake and README entries.
 
 The fixture writer contains literal expected data, not a solution. It writes the named files under `04/test/data/`, including their exact trailing newlines and zero-byte outputs.
 
-From the repository root:
-
-```bash
-cmake -P 04/test/write_fixtures.cmake
-```
-
+From the repository root:  
 Implement the two production source files, then build:
 
 ```bash

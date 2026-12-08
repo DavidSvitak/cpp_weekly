@@ -20,9 +20,9 @@ int main(int argc, char* argv[]) {
         std::cerr << "Error: invalid arguments" << std::endl;
         return 1;
     }
-    double *sites = new double[validated_args[0]]; // allocate memory for sites
+    std::vector<double> sites(validated_args[0], 0.0); // create a vector of size <sites> initialized to 0.0
     sites[validated_args[1]] = 1.0; // set the starting site to 1.0
-    std::span<const double> initial(sites, validated_args[0]);
+    std::span<const double> initial(sites.data(), sites.size()); 
 
     std::vector<double> result = evolve(initial, validated_args[2]); // evolve the distribution
 
@@ -31,6 +31,6 @@ int main(int argc, char* argv[]) {
         std::cout << i << " " << std::fixed << std::setprecision(6) << value << std::endl;
         i++;
     }
-    delete[] sites; // deallocate memory for sites
+
     return 0;
 }

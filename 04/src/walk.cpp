@@ -44,9 +44,6 @@ std::vector<double> evolve(
         for (std::size_t i = 2; i < current.size() - 2; ++i) {
             next[i] += 0.5 * current[i - 1] + 0.5 * current[i + 1];
         }
-        if (!is_valid_state(next)) {
-            throw std::runtime_error("");
-        }
         if (!is_valid_endpoints(current, next)) {
             throw std::runtime_error("");
         }

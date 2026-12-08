@@ -1,0 +1,58 @@
+#include "utils.hpp"
+
+#include <cstddef>
+#include <stdlib.h>
+#include <stdexcept>
+
+namespace walk {
+
+int* validate_argument(char* argv[]) { // args are in the form of: <sites> <start> <steps>
+    static int validated_args[3];
+    for (std::size_t i = 1; i < 4; ++i) {
+        for (std::size_t j = 0; argv[i][j] != '\0'; j++) {
+            const unsigned char u = static_cast<unsigned char>(argv[i][j]);
+            if (u < 48 || u > 57) {    // '0'..'9'
+                return nullptr;
+            }
+        }
+    }
+
+    validated_args[0] = std::atoi(argv[1]);
+    validated_args[1] = std::atoi(argv[2]);
+    validated_args[2] = std::atoi(argv[3]);
+
+    if (validated_args[0] < 2 || validated_args[0] > 102) { // sites in bounds [2,102]
+        return nullptr;
+    }
+
+    if (validated_args[1] < 1 || validated_args[1] > validated_args[0] - 1) { // start in bounds [1,sites-1]
+        return nullptr;
+    }
+
+    if (validated_args[2] < 0 || validated_args[2] > 10000) { // steps in bounds [0,10000]
+        return nullptr;
+    }
+
+    return validated_args;
+}
+
+bool is_valid_state(const std::vector<double>& state, double tolerance) {
+    double sum = 0.0;
+    for (const auto& value : state) {
+        if (value < 0.0) {
+            return false; // Check if any value is negative
+        }
+        sum += value;
+    }
+    return std::abs(sum - 1.0) < tolerance; // Check if the sum is approximately equal to 1
+}
+
+bool is_valid_endpoints(const std::vector<double>& current, const std::vector<double>& next) {
+    if ((current[0] - next[0]) <= 0.0 || (current.back() - next.back()) <= 0.0) {
+        return true; 
+    } else {
+        return false; 
+    }
+}
+
+}

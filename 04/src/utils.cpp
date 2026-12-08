@@ -30,7 +30,7 @@ int* validate_argument(char* argv[]) { // args are in the form of: <sites> <star
         return nullptr;
     }
 
-    if (validated_args[0] < 2 || validated_args[0] > 101) { // sites in bounds [2,102]
+    if (validated_args[0] < 2 || validated_args[0] > 101) { // sites in bounds [2,101]
         return nullptr;
     }
 

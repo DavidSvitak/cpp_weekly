@@ -10,7 +10,7 @@ std::vector<double> evolve(
     std::span<const double> initial,
     std::size_t steps) 
 {
-    if (initial.size() > 102 || initial.size() < 2) {
+    if (initial.size() > 101 || initial.size() < 2) {
         throw std::invalid_argument("");
     }
     if (steps > 10000) {

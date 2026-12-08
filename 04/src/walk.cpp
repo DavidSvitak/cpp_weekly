@@ -2,6 +2,7 @@
 #include "utils.hpp"
 
 #include <stdexcept>
+#include <algorithm>
 
 namespace walk {
 
@@ -9,7 +10,7 @@ std::vector<double> evolve(
     std::span<const double> initial,
     std::size_t steps) 
 {
-    if (initial.empty() || initial.size() > 102 || initial.size() < 2) {
+    if (initial.size() > 102 || initial.size() < 2) {
         throw std::invalid_argument("");
     }
     if (steps > 10000) {

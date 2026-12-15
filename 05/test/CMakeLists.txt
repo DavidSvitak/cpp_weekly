@@ -1,0 +1,38 @@
+add_executable(ttt_unit_tests unit/test_ttt.cpp)
+target_link_libraries(ttt_unit_tests PRIVATE ttt_lib Catch2::Catch2WithMain cpp_weekly_warnings)
+catch_discover_tests(ttt_unit_tests TEST_PREFIX "05." PROPERTIES LABELS "unit")
+set(DATA_DIR "${CMAKE_CURRENT_SOURCE_DIR}/data")
+function(ttt_case name code)
+    set(check NO_STDERR)
+    if(NOT code EQUAL 0)
+        set(check EXPECTED_STDERR "${DATA_DIR}/${name}.expected_err")
+    endif()
+    add_cli_test(NAME "05.e2e.${name}" PROGRAM ttt_best_move
+        ARGS ${ARGN} WORKING_DIRECTORY "${DATA_DIR}"
+        EXPECTED_STDOUT "${DATA_DIR}/${name}.expected"
+        ${check} EXPECTED_EXIT_CODE ${code})
+endfunction()
+ttt_case(empty_board 0 ".........")
+ttt_case(singleton 0 "X........")
+ttt_case(win 0 "XX.OO....")
+ttt_case(block 0 "XX..O....")
+ttt_case(fork 0 "X...O...X")
+ttt_case(x_terminal 0 "XXXOO....")
+ttt_case(o_terminal 0 "XX.OOOX..")
+ttt_case(draw 0 "XOXXOOOXX")
+ttt_case(one_free 0 "XOXXOOOX.")
+ttt_case(both_win 1 "XXXOOO...")
+ttt_case(bad_counts 1 "O........")
+ttt_case(after_win 1 "XXXOO...O")
+ttt_case(short 1 "........")
+ttt_case(long 1 "..........")
+ttt_case(lowercase 1 "x........")
+ttt_case(space 1 " .........")
+ttt_case(symbol 1 "X.......?")
+ttt_case(no_args 1 )
+ttt_case(extra 1 "........." "X")
+# The shared helper flattens empty list elements; preserve the empty argv token here.
+add_test(NAME 05.e2e.empty_token COMMAND ${CMAKE_COMMAND}
+    "-DPROGRAM=$<TARGET_FILE:ttt_best_move>" "-DDATA_DIR=${DATA_DIR}"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/empty_token.cmake")
+set_tests_properties(05.e2e.empty_token PROPERTIES LABELS "e2e")

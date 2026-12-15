@@ -16,6 +16,7 @@ on every push and pull request.
 | [`02/`](02/README.md) | `config_check` | Validates and normalizes simple `KEY=VALUE` configuration files. |  
 | [`03/`](03/README.md) | `task_rank` | Ranks prioritized tasks while preserving the order of equal-priority entries. |  
 | [`04/`](04/README.md) | `walk_distribution` | Evolves an absorbing random walk's probability distribution using numerical buffers. |  
+| [`05/`](05/README.md) | `ttt_best_move` | Chooses an optimal tic-tac-toe move using game-tree search. |
 
 Each folder has its own `README.md` with the assignment.
 
